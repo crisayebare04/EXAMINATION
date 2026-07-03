@@ -1,0 +1,50 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author DELL
+ */
+public class Circle extends Shape {
+
+    private double radius;
+
+    public Circle(double radius)
+            throws InvalidShapeException {
+
+        if (radius <= 0) {
+            throw new InvalidShapeException(
+                    "Radius must be positive");
+        }
+
+        this.radius = radius;
+    }
+
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+
+    @Override
+    public double getPerimeter() {
+        return 2 * Math.PI * radius;
+    }
+
+    @Override
+    public void resize(double factor) {
+
+        if (factor <= 0) {
+            throw new IllegalArgumentException(
+                    "Factor must be positive");
+        }
+
+        radius *= factor;
+    }
+
+    @Override
+    public String toString() {
+        return "Circle Radius = " + radius;
+    }
+}
